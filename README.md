@@ -4,6 +4,11 @@
 > This project—including the predictive machine learning models, feature engineering pipeline, and real-time monitoring dashboard—was developed as part of an **Engineering Thesis** (*B.Eng. / Inżynier*).  
 > To comply with university regulations and the mandatory **anti-plagiarism verification process**, the full training codebase, raw datasets, and pre-trained model weights remain private and will be made publicly available in this repository **after the thesis defense and verification are completed**.
 
+# Real-Time Geomagnetic Storm Forecasting (Dst Index)
+
+**Live Application:** [Open Interactive Dashboard (Streamlit Cloud)](https://mgee03-dst-live-dashboard-app-doalsu.streamlit.app/)  
+*(Note: The dashboard is publicly accessible and updates every 60 seconds using live NOAA SWPC telemetry. If the app is in sleep mode due to inactivity, click the wake-up button to start it in ~15 seconds.)*
+
 ---
 
 ## 📌 Overview: Historical Training (NASA OMNI2) vs. Live Inference (NOAA SWPC)
