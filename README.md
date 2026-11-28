@@ -46,6 +46,17 @@ The models operate on **39 physical and autoregressive features** capturing both
 ---
 
 ## 📊 Test Set Evaluation Results (NASA OMNI2 Out-of-Sample)
+### 1. Impact of Sample Weighting (`+1h` Horizon)
+
+Standard unweighted regression optimizes global error dominated by quiet geomagnetic conditions (96.6% of test samples), severely underestimating extreme storm minima. Introducing regime-based sample weights reduces intense storm (`<= -150 nT`) error by **nearly 50%**, at the cost of a negligible `0.11 nT` MAE trade-off during quiet periods:
+
+| Geomagnetic Regime (`y_true`) | Test Hours | MAE Unweighted [nT] | MAE Weighted [nT] | MAE Error Reduction | RMSE Unweighted [nT] | RMSE Weighted [nT] | RMSE Error Reduction |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Quiet / Weak** (`> -50 nT`) | 50,805 | 2.21 | **2.32** | -4.95% | 3.16 | **3.40** | -7.75% |
+| **Moderate** (`(-150 nT, -50 nT]`) | 1,709 | 5.96 | **4.95** | **+16.83%** | 9.06 | **7.26** | **+19.85%** |
+| **Intense / Severe** (`<= -150 nT`) | 93 | 34.36 | **17.82** | **+48.13%** | 47.01 | **25.09** | **+46.63%** |
+
+### 2. Multi-Horizon Weighted Model Performance (`+1h` to `+3h`)
 
 The models were evaluated on an out-of-sample test set (`2020–present`), stratified by geomagnetic storm intensity regimes:
 
